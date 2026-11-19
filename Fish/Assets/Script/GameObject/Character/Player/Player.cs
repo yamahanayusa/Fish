@@ -28,10 +28,10 @@ public class Player : MonoBehaviour
 
             if (Physics.Raycast(ray, out hit, 5.0f))
             {
-                if (hit.collider.gameObject.tag.Contains("Item"))
+                if (hit.collider.gameObject.tag.Contains("Item_"))
                 {
                     Inventory inventory = inventory_.GetComponent<Inventory>();
-                    inventory.GetItem(hit.collider.gameObject);
+                    inventory.GetItem(hit.collider.transform.root.gameObject);
                 }
             }
         }

@@ -21,6 +21,9 @@ public class Gun : ToulBase
         camera_ = GameObject.Find("eye").GetComponent<CharactorCamera>();
         currentAmmo_ = maxAmmo_;
         coolDown_ = 0.0f;
+        toulType_ = ToulType.Gun;
+
+
     }
 
     // Update is called once per frame
@@ -69,7 +72,7 @@ public class Gun : ToulBase
                 ammoObject.transform.position = firePos_.transform.position;
                 Vector3 moveDirection = targetPos - ammoObject.transform.position;
                 Rigidbody rb = ammoObject.GetComponent<Rigidbody>();
-                rb.linearVelocity = moveDirection.normalized * 5.0f;
+                rb.linearVelocity = moveDirection.normalized * 40.0f;
                 coolDown_ = rate_;
                 currentAmmo_--;
                 Ammo ammo = ammoObject.GetComponent<Ammo>();

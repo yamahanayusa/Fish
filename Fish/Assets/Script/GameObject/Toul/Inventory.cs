@@ -35,17 +35,19 @@ public class Inventory : MonoBehaviour
     void Update()
     {
         ChangeTest();
-        if (Input.GetKey(KeyCode.Q))
+        if (selectToul_.GetToulType() != ToulType.Fist)
         {
-            throwForce_ += Time.deltaTime;
+            if (Input.GetKey(KeyCode.Q))
+            {
+                throwForce_ += Time.deltaTime;
 
-            throwForce_ = Math.Min(1.0f, throwForce_);
+                throwForce_ = Math.Min(1.0f, throwForce_);
+            }
+            else if (Input.GetKeyUp(KeyCode.Q))
+            {
+                ReleaseToul(selectToul_.gameObject);
+            }
         }
-        else if (Input.GetKeyUp(KeyCode.Q))
-        {
-            ReleaseToul(selectToul_.gameObject);
-        }
-
         selectToul_.Use();
     }
 
@@ -59,20 +61,10 @@ public class Inventory : MonoBehaviour
 
     bool NewToul(GameObject obj)
     {
-        if (touls_[selectNum_].GetToulType() == ToulType.Fist)
-        {
-            toulObjes_[selectNum_] = Instantiate(obj, transform);
-            touls_[selectNum_] = toulObjes_[selectNum_].GetComponent<ToulBase>();
-            selectToul_ = touls_[selectNum_];
-            SetHand(selectToul_);
+        GameObject gameObject = Instantiate(obj);
+        AddToul(gameObject);
 
-            if (toulObjes_[selectNum_].activeSelf == false)
-            {
-                toulObjes_[selectNum_].SetActive(true);
-            }
-
-            return true;
-        }
+        gameObject.transform.localPosition = Vector3.zero;
 
         return false;
     }
@@ -81,6 +73,8 @@ public class Inventory : MonoBehaviour
     {
         if (touls_[selectNum_].GetToulType() == ToulType.Fist)
         {
+            toulObjes_[selectNum_].SetActive(false);
+
             toulObjes_[selectNum_] = obj;
             Rigidbody rb = obj.GetComponent<Rigidbody>();
             if (rb != null)
@@ -95,10 +89,13 @@ public class Inventory : MonoBehaviour
             }
 
             touls_[selectNum_] = toulObjes_[selectNum_].GetComponent<ToulBase>();
-            toulObjes_[selectNum_].transform.parent = transform;
             selectToul_ = touls_[selectNum_];
-            SetHand(selectToul_);
 
+            toulObjes_[selectNum_].transform.parent = transform;
+            toulObjes_[selectNum_].transform.localPosition = Vector3.zero;
+            toulObjes_[selectNum_].transform.localRotation = Quaternion.identity;
+
+            SetHand(selectToul_);
             Debug.Log("アイテム取得");
             return true;
         }
@@ -113,6 +110,7 @@ public class Inventory : MonoBehaviour
         toulObjes_[selectNum_] = handObject_;
         touls_[selectNum_] = handObject_.GetComponent<ToulBase>();
         selectToul_ = touls_[selectNum_];
+        selectToul_.gameObject.SetActive(true);
 
         Rigidbody rb = obj.GetComponent<Rigidbody>();
         if (rb != null)

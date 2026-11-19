@@ -205,7 +205,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   eye_: {fileID: 6899386191094004449}
   inventory_: {fileID: 2384182367311546040}
-  hp_: 100
   moveSpeed_: 10
   jumpPower_: 500
 --- !u!1 &6899386191094004449
