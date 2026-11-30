@@ -190,7 +190,7 @@ GameObject:
   - component: {fileID: 8792038417205123729}
   - component: {fileID: 8308574836805536903}
   m_Layer: 0
-  m_Name: Gum
+  m_Name: Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -3,9 +3,6 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class Lure : MonoBehaviour
 {
-    [Header("ルアー設定")]
-    [SerializeField] private string lureID = "BossLure";
-
     [Header("ヒット確率設定")]
     [Tooltip("巻き取り中にフレームごとにヒットする確率（%）")]
     [Range(0.1f, 10f)]
@@ -18,7 +15,7 @@ public class Lure : MonoBehaviour
     private bool hasHit = false;
     private Rigidbody rb;
     private FishingRod fishingRod_;
-    public string LureID => lureID;
+    public string lureID;
 
     private void Awake()
     {
@@ -75,8 +72,9 @@ public class Lure : MonoBehaviour
         }
     }
 
-    public void SetRod(FishingRod fishingRod)
+    public void Initialize(FishingRod fishingRod, string ID)
     {
         fishingRod_ = fishingRod;
+        lureID = ID;
     }
 }

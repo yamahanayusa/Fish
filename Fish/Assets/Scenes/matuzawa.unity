@@ -163,6 +163,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 618951459aaa47343903ad4953192006, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameLoopManager
+  sceneChanger: {fileID: 0}
+  titleSceneName: Title
+  creditTextRect: {fileID: 0}
+  scrollSpeed: 80
+  endPosY: 1200
+  autoReturnOnEnd: 0
+  guideText: {fileID: 0}
+  blinkSpeed: 2
 --- !u!4 &77167995 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5373129877644933657, guid: 21a416d0b4c099b4d85416113f727c70, type: 3}
@@ -510,7 +518,7 @@ PrefabInstance:
     - target: {fileID: 1840909889113572165, guid: 718b94b3f5a6a674ebfffa94fec65732, type: 3}
       propertyPath: testObject_
       value: 
-      objectReference: {fileID: 5353288832793923455, guid: eb34b4e1a93af594c942458b736d631a, type: 3}
+      objectReference: {fileID: 5353288832793923455, guid: acbc15740e9bdbe4d9402d2ea6f29835, type: 3}
     - target: {fileID: 1840909889113572165, guid: 718b94b3f5a6a674ebfffa94fec65732, type: 3}
       propertyPath: handBaseObject_
       value: 
@@ -1065,8 +1073,6 @@ MonoBehaviour:
   acceleration: 2
   turnSpeed: 40
   isPiloting: 0
-  playerTransform: {fileID: 0}
-  fpsController: {fileID: 0}
   rideableDistance: 3
 --- !u!114 &1542000310
 MonoBehaviour:

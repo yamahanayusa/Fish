@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -32,7 +33,23 @@ public class Player : MonoBehaviour
                 if (hit.collider.gameObject.tag.Contains("Item_"))
                 {
                     Inventory inventory = inventory_.GetComponent<Inventory>();
-                    inventory.GetItem(hit.collider.transform.root.gameObject);
+
+                    Transform item = hit.transform;
+
+                    while(item.parent != null)
+                    {
+                        ToulBase toulBase = item.gameObject.GetComponent<ToulBase>();
+                        if (toulBase)
+                        {
+                            inventory.GetItem(item.gameObject);
+                            break;
+                        }
+                        else
+                        {
+                            item = item.parent;
+                        }
+                    }
+                    
                 }
                 if (hit.collider.gameObject.tag.Contains("Boat"))
                 {
