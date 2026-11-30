@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -9,7 +10,8 @@ public class Player : MonoBehaviour
     [SerializeField] private GameObject inventory_;
     [SerializeField] private float moveSpeed_;
     [SerializeField] private float jumpPower_;
-    private bool isGround= false;
+    private bool isGround = false;
+    [SerializeField] private bool isFreeze = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,10 +30,32 @@ public class Player : MonoBehaviour
 
             if (Physics.Raycast(ray, out hit, 5.0f))
             {
-                if (hit.collider.gameObject.tag.Contains("Item"))
+                if (hit.collider.gameObject.tag.Contains("Item_"))
                 {
                     Inventory inventory = inventory_.GetComponent<Inventory>();
-                    inventory.GetItem(hit.collider.gameObject);
+
+                    Transform item = hit.transform;
+
+                    while(item.parent != null)
+                    {
+                        ToulBase toulBase = item.gameObject.GetComponent<ToulBase>();
+                        if (toulBase)
+                        {
+                            inventory.GetItem(item.gameObject);
+                            break;
+                        }
+                        else
+                        {
+                            item = item.parent;
+                        }
+                    }
+                    
+                }
+                if (hit.collider.gameObject.tag.Contains("Boat"))
+                {
+                    Debug.Log("ボートに乗りたい");
+                    BoatController boatController = hit.collider.gameObject.GetComponentInParent<BoatController>();
+                    boatController.OnBoat(this);
                 }
             }
         }
@@ -40,6 +64,8 @@ public class Player : MonoBehaviour
 
     void Move()
     {
+        if (isFreeze) return;
+
         float x = 0;
         float y = 0;
 
@@ -108,5 +134,10 @@ public class Player : MonoBehaviour
         gravity.y = 9.81f * Time.deltaTime * 2;
         rb_.AddForce(gravity);
 
+    }
+
+    public void SetFreeze(bool freeze)
+    {
+        isFreeze = freeze;
     }
 }

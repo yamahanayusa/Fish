@@ -11,8 +11,8 @@ public class BoatController : MonoBehaviour
 
     [Header("乗り降りの設定")]
     public bool isPiloting = false;         // ボートに乗って操縦しているかどうか
-    public Transform playerTransform;       // プレイヤーのオブジェクト
-    public FPSController fpsController;     // プレイヤーの移動スクリプト
+
+    Player player_ = null;
 
     [Header("乗船判定の設定")]
     [Tooltip("何メートル以内でEキーを押せば乗れるか")]
@@ -32,49 +32,7 @@ public class BoatController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
-            // 乗っていないとき
-            if (!isPiloting)
-            {
-                if (playerTransform != null)
-                {
-                    // プレイヤーとの距離を毎フレームチェックして範囲内なら乗る
-                    float distance = Vector3.Distance(transform.position, playerTransform.position);
-                    if (distance <= rideableDistance)
-                    {
-                        isPiloting = true;
-                        Debug.Log("ボートに乗りました！操作できます。");
-
-                        playerTransform.SetParent(transform);
-
-                        if (fpsController != null)
-                        {
-                            fpsController.isPilotingBoat = true;
-                        }
-                    }
-                    else
-                    {
-                        Debug.Log("ボートから離れすぎています。");
-                    }
-                }
-            }
-            // すでに乗っているとき
-            else
-            {
-                isPiloting = false;
-                Debug.Log("ボートから降りました。");
-
-                if (playerTransform != null)
-                {
-                    playerTransform.SetParent(null);
-                    // 降りたときに少しボートの横に押し出す
-                    playerTransform.position = transform.position + transform.right * 2f + Vector3.up * 0.5f;
-                }
-
-                if (fpsController != null)
-                {
-                    fpsController.isPilotingBoat = false;
-                }
-            }
+            if (isPiloting) ReleaseBoat();
         }
     }
 
@@ -113,5 +71,43 @@ public class BoatController : MonoBehaviour
             Quaternion turnRotation = Quaternion.Euler(0.0f, turn, 0.0f);
             rb.MoveRotation(rb.rotation * turnRotation);
         }
+    }
+
+    public void OnBoat(Player player)
+    {
+        isPiloting = true;
+        player.SetFreeze(true);
+        player.transform.parent = transform.GetChild(0);
+        Vector3 position = new Vector3();
+        position.x = 0.83f;
+        position.y = 1.0f;
+        position.z = -0.048f;
+        player.transform.localPosition = position;
+        player.transform.localRotation = Quaternion.identity;
+
+        Rigidbody rb = player.GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.isKinematic = true;
+            rb.detectCollisions = false;
+        }
+
+        player_ = player;
+    }
+
+    public void ReleaseBoat()
+    {
+        isPiloting = false;
+        player_.SetFreeze(false);
+        player_.transform.SetParent(null);
+
+        Rigidbody rb = player_.GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.isKinematic = false;
+            rb.detectCollisions = true;
+        }
+
+        player_ = null;
     }
 }

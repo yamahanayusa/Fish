@@ -9,6 +9,8 @@ TagManager:
   - Fish_Squid
   - Fish_Shrimp
   - Fish_Uni
+  - Item_Weapon
+  - Boat
   layers:
   - Default
   - TransparentFX

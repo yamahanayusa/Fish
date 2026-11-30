@@ -13,6 +13,7 @@ public class Ammo : MonoBehaviour
 
     void Update()
     {
+        lifeCounter_ += Time.deltaTime;
         if(lifeCounter_ > lifeTime_)
         {
             Destroy(gameObject);
@@ -20,14 +21,16 @@ public class Ammo : MonoBehaviour
 
     }
 
-    void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider collision)
     {
+        Debug.Log("当たった");
         if (collision.gameObject.tag.Contains("Fish_"))
         {
             Health hp = collision.gameObject.GetComponent<Health>();
 
             if (hp)
             {
+                Debug.Log("ダメージ与えた");
                 hp.AddDamege(ammoDamege_);
             }
         }

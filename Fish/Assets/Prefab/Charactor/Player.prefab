@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4959977578199789096}
   - component: {fileID: 1840909889113572165}
+  - component: {fileID: 4944062748125893794}
   m_Layer: 0
   m_Name: Inventory
   m_TagString: Untagged
@@ -47,6 +48,19 @@ MonoBehaviour:
   testObject_: {fileID: 4666869383354196975, guid: 5f63a38db326d1c44a1a9ad74467c07b, type: 3}
   handBaseObject_: {fileID: 204886839932104096, guid: b9c74855e4c8d264994e7ea1a10b8ac4, type: 3}
   throwPower_: 0
+--- !u!114 &4944062748125893794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2384182367311546040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f16f77a2c5343147ad377d8b0c040fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LureInventory
+  lures_: []
 --- !u!1 &3792333512450589110
 GameObject:
   m_ObjectHideFlags: 0
@@ -205,9 +219,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   eye_: {fileID: 6899386191094004449}
   inventory_: {fileID: 2384182367311546040}
-  hp_: 100
   moveSpeed_: 10
   jumpPower_: 500
+  isFreeze: 0
 --- !u!1 &6899386191094004449
 GameObject:
   m_ObjectHideFlags: 0

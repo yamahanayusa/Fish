@@ -32,6 +32,7 @@ public class FishingRod : ToulBase
 
     private GameObject currentLureObj;
     private Lure currentLure;
+    private string currentLureID;
     private GameObject activeFishObj;
     private Transform rod_;
 
@@ -190,7 +191,17 @@ public class FishingRod : ToulBase
         Vector3 spawnPos = rodTipTransform != null ? rodTipTransform.position : transform.position + Vector3.up;
         currentLureObj = Instantiate(lurePrefab, spawnPos, Quaternion.identity);
         currentLure = currentLureObj.GetComponent<Lure>();
-        currentLure.SetRod(this);
+        LureStack lureStack = transform.parent.gameObject.GetComponent<LureInventory>().GetCurrentLureStack();
+        if(lureStack.num_ <= 0)
+        {
+            currentLure.Initialize(this, lureStack.lureID_);
+        }
+        else
+        {
+            currentLureID = lureStack.lureID_;
+            currentLure.Initialize(this, lureStack.lureID_);
+        }
+
 
         Rigidbody lureRb = currentLureObj.GetComponent<Rigidbody>();
         if (lureRb != null)
@@ -263,6 +274,8 @@ public class FishingRod : ToulBase
     private void OnCatchSuccess()
     {
         CurrentState = FishingState.Caught;
+        LureInventory lureInventory = GetComponentInParent<LureInventory>();
+        lureInventory.SubtractedLure(currentLureID);
         Debug.Log("【釣獲成功！】右クリックで魚を離します。");
         // 自動リセットを廃止
     }
