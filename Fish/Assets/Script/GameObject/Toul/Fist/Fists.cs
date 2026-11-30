@@ -8,27 +8,35 @@ public class Fists : ToulBase
     [SerializeField] private GameObject lHandObject_;
     [SerializeField] private int damege_ = 0;
 
+    [Header("エフェクト設定")]
+    [Tooltip("パンチを繰り出した瞬間に発生するエフェクト")]
+    [SerializeField] private GameObject swingEffectPrefab_;
+    [Tooltip("敵（Fish_タグ）にヒットした瞬間に発生するエフェクト")]
+    [SerializeField] private GameObject hitEffectPrefab_;
+
     private Fist[] fists_ = new Fist[2];
     private bool nextFists_;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         toulType_ = ToulType.Fist;
         fists_[0] = rHand_.GetComponent<Fist>();
         fists_[0].SetDamege(damege_);
+        fists_[0].SetEffects(swingEffectPrefab_, hitEffectPrefab_);
+
         fists_[1] = lHand_.GetComponent<Fist>();
         fists_[1].SetDamege(damege_);
+        fists_[1].SetEffects(swingEffectPrefab_, hitEffectPrefab_);
     }
 
-    // Update is called once per frame
     void Update()
-    { 
+    {
     }
-
 
     public override bool Use()
     {
-        if(Input.GetKeyDown(KeyCode.Mouse0)){
+        if (Input.GetKeyDown(KeyCode.Mouse0))
+        {
             if (!fists_[nextFists_ ? 1 : 0].IsUse())
             {
                 fists_[nextFists_ ? 1 : 0].Use();
@@ -37,10 +45,9 @@ public class Fists : ToulBase
                 return true;
             }
         }
-        return false; 
+        return false;
     }
 
     public GameObject GetRHandObject() { return rHandObject_; }
     public GameObject GetLHandObject() { return lHandObject_; }
-
 }
