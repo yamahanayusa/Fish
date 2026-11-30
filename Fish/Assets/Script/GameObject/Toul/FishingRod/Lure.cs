@@ -3,6 +3,14 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class Lure : MonoBehaviour
 {
+    [Header("ルアー設定")]
+    [SerializeField] private string lureID = "BossLure";
+
+    [Header("エフェクト・着水設定")]
+    [SerializeField] private GameObject splashEffectPrefab; // 水しぶきパーティクルのプレハブ
+    [Tooltip("着水時にルアーが水面に沈む深さ（大きくすると深く沈む）")]
+    [SerializeField] private float sinkOffset = 0.25f;
+
     [Header("ヒット確率設定")]
     [Tooltip("巻き取り中にフレームごとにヒットする確率（%）")]
     [Range(0.1f, 10f)]
@@ -22,13 +30,46 @@ public class Lure : MonoBehaviour
         rb = GetComponent<Rigidbody>();
     }
 
+    // 島や船などの陸地（通常のCollider）に当たった場合
     private void OnCollisionEnter(Collision collision)
     {
+        if (collision.gameObject.CompareTag("Player")) return;
+
         if (!isGroundedOrWater)
         {
             isGroundedOrWater = true;
             rb.isKinematic = true;
-            fishingRod_.OnLureLanded();
+
+            if (fishingRod_ != null)
+            {
+                fishingRod_.OnLureLanded();
+            }
+        }
+    }
+
+    // 海面（Is Trigger = true の Water タグ）に触れた場合
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("Water")) return;
+
+        if (!isGroundedOrWater)
+        {
+            isGroundedOrWater = true;
+            rb.isKinematic = true;
+
+            // 水しぶきは「見た目の海面（Water PlaneのY座標）」に発生させる
+            float visualWaterY = other.transform.position.y;
+            Vector3 splashPos = new Vector3(transform.position.x, visualWaterY, transform.position.z);
+
+            if (splashEffectPrefab != null)
+            {
+                Instantiate(splashEffectPrefab, splashPos, Quaternion.identity);
+            }
+
+            if (fishingRod_ != null)
+            {
+                fishingRod_.OnLureLanded();
+            }
         }
     }
 
@@ -67,7 +108,6 @@ public class Lure : MonoBehaviour
         {
             hasHit = true;
             Debug.Log("【アタリ！】魚が食いつきました！");
-            // ヒット位置（ルアーの現在地）とルアーIDを伝える
             fishingRod_.OnFishHitAtPosition(transform.position, lureID);
         }
     }

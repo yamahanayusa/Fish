@@ -5,18 +5,18 @@ public class Fist : MonoBehaviour
 {
     [SerializeField] private GameObject fistPosition_;
     [SerializeField] private GameObject targetPosition_;
+
+    private GameObject swingEffectPrefab_;
+    private GameObject hitEffectPrefab_;
     private bool isUse_ = true;
     private bool moveState = false;
     private SphereCollider sphereCollider_;
     private int damege_ = 0;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (isUse_)
@@ -28,11 +28,11 @@ public class Fist : MonoBehaviour
                 transform.position += moveVol;
 
                 Vector3 length = transform.position - targetPosition_.transform.position;
-                if(length.magnitude < 0.1f)
+                if (length.magnitude < 0.1f)
                 {
                     moveState = false;
 
-                    if(sphereCollider_)
+                    if (sphereCollider_)
                     {
                         Destroy(sphereCollider_);
                     }
@@ -57,7 +57,7 @@ public class Fist : MonoBehaviour
 
     void OnTriggerEnter(Collider collision)
     {
-        if(collision.gameObject.tag.Contains("Fish_"))
+        if (collision.gameObject.tag.Contains("Fish_"))
         {
             Health hp = collision.gameObject.GetComponent<Health>();
 
@@ -65,6 +65,13 @@ public class Fist : MonoBehaviour
             {
                 hp.AddDamege(damege_);
             }
+
+            // 敵にヒットした瞬間のエフェクト生成
+            if (hitEffectPrefab_ != null)
+            {
+                Instantiate(hitEffectPrefab_, transform.position, Quaternion.identity);
+            }
+
             moveState = false;
             Destroy(sphereCollider_);
         }
@@ -92,6 +99,15 @@ public class Fist : MonoBehaviour
             targetPosition_.transform.position = targetPosition;
         }
 
+        // パンチを繰り出した瞬間のエフェクト生成
+        if (swingEffectPrefab_ != null)
+        {
+            Vector3 spawnPos = fistPosition_ != null ? fistPosition_.transform.position : transform.position;
+            Vector3 dir = (targetPosition_.transform.position - spawnPos).normalized;
+            Quaternion rot = dir != Vector3.zero ? Quaternion.LookRotation(dir) : transform.rotation;
+            Instantiate(swingEffectPrefab_, spawnPos, rot);
+        }
+
         sphereCollider_ = gameObject.AddComponent<SphereCollider>();
 
         sphereCollider_.isTrigger = true;
@@ -102,5 +118,11 @@ public class Fist : MonoBehaviour
     public void SetDamege(int damege)
     {
         damege_ = damege;
+    }
+
+    public void SetEffects(GameObject swingEffect, GameObject hitEffect)
+    {
+        swingEffectPrefab_ = swingEffect;
+        hitEffectPrefab_ = hitEffect;
     }
 }

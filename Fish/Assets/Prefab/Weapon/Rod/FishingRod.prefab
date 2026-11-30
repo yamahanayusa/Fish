@@ -125,7 +125,7 @@ MonoBehaviour:
   castForce: 10
   reelSpeed: 3
   fastReelSpeed: 6
-  waterLevelY: -3
+  waterLevelY: -4.07
 --- !u!120 &2265886106663200839
 LineRenderer:
   serializedVersion: 3
