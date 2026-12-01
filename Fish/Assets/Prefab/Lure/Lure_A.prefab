@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4224c0d906e870e469124f0ea2c4a0b4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.069
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4224c0d906e870e469124f0ea2c4a0b4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.039
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4224c0d906e870e469124f0ea2c4a0b4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.822
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4224c0d906e870e469124f0ea2c4a0b4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -62,10 +62,60 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4224c0d906e870e469124f0ea2c4a0b4, type: 3}
       propertyPath: m_Name
-      value: Lure_1
+      value: Lure_A
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4224c0d906e870e469124f0ea2c4a0b4, type: 3}
+      propertyPath: m_TagString
+      value: Shop_Lure
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4224c0d906e870e469124f0ea2c4a0b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2534054441837382638}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4224c0d906e870e469124f0ea2c4a0b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6843413155161184884}
   m_SourcePrefab: {fileID: 100100000, guid: 4224c0d906e870e469124f0ea2c4a0b4, type: 3}
+--- !u!1 &8162610716435401967 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4224c0d906e870e469124f0ea2c4a0b4, type: 3}
+  m_PrefabInstance: {fileID: 9044920075146031550}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2534054441837382638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8162610716435401967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3595117bfda95ca4ea949cd7fc29bb74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopDisplayItem
+  itemData: {fileID: 11400000, guid: 91da0c49fd5114949a499a704541ce0b, type: 2}
+  ownedCount: 1
+--- !u!65 &6843413155161184884
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8162610716435401967}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.03, y: 0.01, z: 0.007}
+  m_Center: {x: -0.0024633026, y: 0.00003810832, z: 4.3503412e-10}

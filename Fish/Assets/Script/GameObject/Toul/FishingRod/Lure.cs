@@ -3,9 +3,6 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class Lure : MonoBehaviour
 {
-    [Header("ルアー設定")]
-    [SerializeField] private string lureID = "BossLure";
-
     [Header("エフェクト・着水設定")]
     [SerializeField] private GameObject splashEffectPrefab; // 水しぶきパーティクルのプレハブ
     [Tooltip("着水時にルアーが水面に沈む深さ（大きくすると深く沈む）")]

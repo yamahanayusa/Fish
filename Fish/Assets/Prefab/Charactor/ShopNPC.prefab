@@ -128,7 +128,7 @@ GameObject:
   - component: {fileID: 1723871098827573086}
   - component: {fileID: 1509465002062761769}
   - component: {fileID: 8363217431114608858}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: mouth
   m_TagString: Untagged
   m_Icon: {fileID: 0}

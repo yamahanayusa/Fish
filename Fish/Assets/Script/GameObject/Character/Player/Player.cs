@@ -23,12 +23,13 @@ public class Player : MonoBehaviour
     void Update()
     {
         Move();
-        if (Input.GetKeyDown(KeyCode.F))
+        if (Input.GetKeyDown(KeyCode.F) && inventory_.GetComponent<Inventory>().IsFist())
         {
+            int layerMask = ~(1 << LayerMask.NameToLayer("Attack"));
             Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
             RaycastHit hit;
 
-            if (Physics.Raycast(ray, out hit, 5.0f))
+            if (Physics.Raycast(ray, out hit, 5.0f, layerMask))
             {
                 if (hit.collider.gameObject.tag.Contains("Item_"))
                 {
@@ -56,6 +57,11 @@ public class Player : MonoBehaviour
                     Debug.Log("ボートに乗りたい");
                     BoatController boatController = hit.collider.gameObject.GetComponentInParent<BoatController>();
                     boatController.OnBoat(this);
+                }
+                if (hit.collider.gameObject.tag.Contains("Shop_"))
+                {
+                    ShopDisplayItem shop = hit.collider.gameObject.GetComponent<ShopDisplayItem>();
+                    shop.BuyRequest(inventory_);
                 }
             }
         }

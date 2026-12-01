@@ -1,11 +1,12 @@
 using UnityEngine;
+using static ShopItemData;
 
 public class ShopDisplayItem : MonoBehaviour
 {
     [Header("商品データ")]
     [SerializeField] private ShopItemData itemData;
 
-    [Header("所持数（Prefab未設定のアイテム用）")]
+    [Header("獲得個数")]
     [SerializeField] private int ownedCount = 0;
 
     public ShopItemData ItemData
@@ -21,7 +22,7 @@ public class ShopDisplayItem : MonoBehaviour
     /// <summary>
     /// プレイヤーがこの陳列品を購入したときの処理
     /// </summary>
-    public void Purchase()
+    public void BuyRequest(GameObject inventory)
     {
         if (itemData == null)
         {
@@ -29,7 +30,7 @@ public class ShopDisplayItem : MonoBehaviour
             return;
         }
 
-        Wallet wallet = FindAnyObjectByType<Wallet>();
+        Wallet wallet = inventory.GetComponent<Wallet>();
         if (wallet == null)
         {
             Debug.LogWarning("Wallet が見つかりません。");
@@ -43,19 +44,15 @@ public class ShopDisplayItem : MonoBehaviour
             return;
         }
 
-        // Item Prefab があれば出現させ、なければ所持数を増やす（スタック可）
-        if (itemData.itemPrefab != null)
+        if(itemData.category == ItemCategory.Lure)
         {
-            Vector3 pos = transform.position + Vector3.up * 0.3f;
-            Quaternion rot = transform.rotation;
-
-            Instantiate(itemData.itemPrefab, pos, rot);
-            Debug.Log($"【購入成功】{itemData.itemName} を {itemData.price}G で購入し、出現させました！");
+            LureInventory lureInventory = inventory.GetComponent<LureInventory>();
+            lureInventory.AddLure(itemData.itemName, ownedCount);
         }
-        else
+        else if(itemData.category == ItemCategory.Weapon)
         {
-            ownedCount++;
-            Debug.Log($"【所持獲得】{itemData.itemName} を {itemData.price}G で購入！（所持数: {ownedCount}）");
+            Inventory itemInventory = inventory.GetComponent<Inventory>();
+            itemInventory.NewToul(itemData.itemPrefab);
         }
     }
 }

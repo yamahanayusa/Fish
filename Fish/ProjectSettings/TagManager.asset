@@ -16,6 +16,8 @@ TagManager:
   - Fish_Uni
   - Fish_Squid
   - Item_Shop
+  - Shop_Tuol
+  - Shop_Lure
   layers:
   - Default
   - TransparentFX
@@ -23,7 +25,7 @@ TagManager:
   - Attack
   - Water
   - UI
-  - 
+  - NoTouch
   - 
   - 
   - 

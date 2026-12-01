@@ -77,6 +77,7 @@ GameObject:
   - component: {fileID: 3668058901537985015}
   - component: {fileID: 3784051330807906273}
   - component: {fileID: 8561006849014175577}
+  - component: {fileID: 1494170663740332171}
   m_Layer: 0
   m_Name: UCX_SM_fire_pit
   m_TagString: Untagged
@@ -474,5 +475,30 @@ PrefabInstance:
     - {fileID: 0}
     - {fileID: 0}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3377840461566115149, guid: 8d8bba698fb08be47913a415140e26b2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1494170663740332171}
   m_SourcePrefab: {fileID: 100100000, guid: 8d8bba698fb08be47913a415140e26b2, type: 3}
+--- !u!64 &1494170663740332171
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3211955597614014117}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6860495964980591567, guid: 6ecde3bf1e6929748adbf01f768313f7, type: 3}

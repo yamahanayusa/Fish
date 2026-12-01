@@ -28,10 +28,11 @@ public class Fist : MonoBehaviour
                 transform.position += moveVol;
 
                 Vector3 length = transform.position - targetPosition_.transform.position;
-                if (length.magnitude < 0.1f)
+                if (length.magnitude <= 0.1f)
                 {
                     moveState = false;
 
+                    transform.position = targetPosition_.transform.position;
                     if (sphereCollider_)
                     {
                         Destroy(sphereCollider_);
@@ -45,7 +46,7 @@ public class Fist : MonoBehaviour
                 transform.position += moveVol;
 
                 Vector3 length = transform.position - fistPosition_.transform.position;
-                if (length.magnitude < 0.1f)
+                if (length.magnitude <= 0.1f)
                 {
                     moveState = true;
                     transform.position = fistPosition_.transform.position;
@@ -59,6 +60,7 @@ public class Fist : MonoBehaviour
     {
         if (collision.gameObject.tag.Contains("Fish_"))
         {
+            if (collision.gameObject.layer == LayerMask.GetMask("Attack")) return;
             Health hp = collision.gameObject.GetComponent<Health>();
 
             if (hp)
@@ -111,7 +113,7 @@ public class Fist : MonoBehaviour
         sphereCollider_ = gameObject.AddComponent<SphereCollider>();
 
         sphereCollider_.isTrigger = true;
-        sphereCollider_.radius = 0.1f;
+        sphereCollider_.radius = 0.3f;
         isUse_ = true;
     }
 

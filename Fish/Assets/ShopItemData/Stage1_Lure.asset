@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be45cb3459b7c654ead44d0d62967969, type: 3}
   m_Name: Stage1_Lure
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
-  itemName: "\u65B0\u3057\u3044\u5546\u54C1"
-  category: 3
+  itemName: LuerA
+  category: 1
   price: 100
   itemPrefab: {fileID: 0}

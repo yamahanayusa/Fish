@@ -5,7 +5,6 @@ public class ShopItemData : ScriptableObject
 {
     public enum ItemCategory
     {
-        Rod,
         Lure,
         Weapon,
         Other
@@ -23,5 +22,5 @@ public class ShopItemData : ScriptableObject
 
     [Header("購入時に生成するアイテム")]
     [Tooltip("購入後にスポーンさせる本物のPrefab")]
-    public GameObject itemPrefab;
+    public GameObject itemPrefab = null;
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be45cb3459b7c654ead44d0d62967969, type: 3}
   m_Name: Worm
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
-  itemName: "\u30EF\u30FC\u30E0"
+  itemName: BossLure
   category: 1
   price: 10
   itemPrefab: {fileID: 0}
