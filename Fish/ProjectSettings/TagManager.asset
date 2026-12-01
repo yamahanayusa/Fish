@@ -12,6 +12,10 @@ TagManager:
   - Item_Weapon
   - Boat
   - Water
+  - Fish_Shrimp
+  - Fish_Uni
+  - Fish_Squid
+  - Item_Shop
   layers:
   - Default
   - TransparentFX
