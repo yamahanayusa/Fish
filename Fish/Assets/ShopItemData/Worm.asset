@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   itemName: "\u30EF\u30FC\u30E0"
   category: 1
-  price: 10
+  price: 0
   itemPrefab: {fileID: 0}
