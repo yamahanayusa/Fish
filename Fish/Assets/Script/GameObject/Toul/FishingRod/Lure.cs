@@ -4,12 +4,10 @@ using UnityEngine;
 public class Lure : MonoBehaviour
 {
     [Header("ルアー設定")]
-    [SerializeField] private string lureID = "BossLure";
+    public string lureID = "BossLure";
 
     [Header("エフェクト・着水設定")]
     [SerializeField] private GameObject splashEffectPrefab; // 水しぶきパーティクルのプレハブ
-    [Tooltip("着水時にルアーが水面に沈む深さ（大きくすると深く沈む）")]
-    [SerializeField] private float sinkOffset = 0.25f;
 
     [Header("ヒット確率設定")]
     [Tooltip("巻き取り中にフレームごとにヒットする確率（%）")]
@@ -23,7 +21,6 @@ public class Lure : MonoBehaviour
     private bool hasHit = false;
     private Rigidbody rb;
     private FishingRod fishingRod_;
-    public string lureID;
 
     private void Awake()
     {
