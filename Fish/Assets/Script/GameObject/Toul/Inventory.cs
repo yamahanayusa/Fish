@@ -132,7 +132,7 @@ public class Inventory : MonoBehaviour
 
         Vector3 force = Camera.main.transform.forward * throwForce_ * throwPower_;
 
-        rb.AddForce(force);
+        rb.AddForce(force, ForceMode.Impulse);
 
         ReleaseHand(obj.GetComponent<ToulBase>());
     }

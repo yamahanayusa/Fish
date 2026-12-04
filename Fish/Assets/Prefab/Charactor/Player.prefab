@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   testObject_: {fileID: 4666869383354196975, guid: 5f63a38db326d1c44a1a9ad74467c07b, type: 3}
   handBaseObject_: {fileID: 204886839932104096, guid: b9c74855e4c8d264994e7ea1a10b8ac4, type: 3}
-  throwPower_: 0
+  throwPower_: 4.5
 --- !u!114 &4944062748125893794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204,7 +204,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3792333512450589110}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 20
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -238,7 +238,7 @@ MonoBehaviour:
   eye_: {fileID: 6899386191094004449}
   inventory_: {fileID: 2384182367311546040}
   moveSpeed_: 10
-  jumpPower_: 500
+  jumpPower_: 100
   isFreeze: 0
 --- !u!1 &6899386191094004449
 GameObject:

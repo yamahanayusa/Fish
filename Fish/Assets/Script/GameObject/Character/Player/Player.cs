@@ -132,7 +132,7 @@ public class Player : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && isGround)
         {
             jumpPower.y = jumpPower_;
-            rb_.AddForce(jumpPower);
+            rb_.AddForce(jumpPower, ForceMode.Impulse);
             isGround = false;
             Debug.Log("ジャンプ");
         }
