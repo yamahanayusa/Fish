@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Worm
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   itemName: BossLure
-  category: 1
+  category: 0
   price: 10
   itemPrefab: {fileID: 0}

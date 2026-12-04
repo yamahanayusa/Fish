@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Stage1_Lure
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   itemName: LuerA
-  category: 1
+  category: 0
   price: 100
   itemPrefab: {fileID: 0}

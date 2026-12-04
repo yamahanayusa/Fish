@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: ShopRodData
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   itemName: Rod
-  category: 2
+  category: 1
   price: 100
   itemPrefab: {fileID: 4666869383354196975, guid: 5f63a38db326d1c44a1a9ad74467c07b, type: 3}

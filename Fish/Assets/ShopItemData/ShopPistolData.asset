@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: ShopPistolData
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemData
   itemName: Pistol
-  category: 2
+  category: 1
   price: 100
   itemPrefab: {fileID: 5353288832793923455, guid: acbc15740e9bdbe4d9402d2ea6f29835, type: 3}
