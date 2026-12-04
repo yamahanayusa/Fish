@@ -49,6 +49,7 @@ MonoBehaviour:
   testObject_: {fileID: 4666869383354196975, guid: 5f63a38db326d1c44a1a9ad74467c07b, type: 3}
   handBaseObject_: {fileID: 204886839932104096, guid: b9c74855e4c8d264994e7ea1a10b8ac4, type: 3}
   throwPower_: 4.5
+  inventoryUI_: {fileID: 0}
 --- !u!114 &4944062748125893794
 MonoBehaviour:
   m_ObjectHideFlags: 0

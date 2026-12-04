@@ -153,8 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b57f1d7df3f817f46a010d0f315e2de1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lure
-  lureID: BossLure
+  lureID: LureA
   splashEffectPrefab: {fileID: 5662223218951944556, guid: aa6398e1488fbae49b946242fbebe700, type: 3}
-  sinkOffset: 1.5
   biteChancePercent: 1.5
   retrieveDistance: 1
