@@ -7,6 +7,7 @@ public class Inventory : MonoBehaviour
     [SerializeField] private GameObject testObject_;
     [SerializeField] private GameObject handBaseObject_;
     [SerializeField] private float throwPower_;
+    [SerializeField] private InventoryUI inventoryUI_;
     private GameObject handObject_;
     private GameObject[] toulObjes_ = new GameObject[3];
     private ToulBase[] touls_ = new ToulBase[3];
@@ -17,6 +18,18 @@ public class Inventory : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (inventoryUI_ == null)
+        {
+            GameObject panelObj = GameObject.Find("InventoryPanel");
+            if (panelObj != null)
+            {
+                inventoryUI_ = panelObj.GetComponent<InventoryUI>();
+            }
+            if (inventoryUI_ == null)
+            {
+                inventoryUI_ = FindFirstObjectByType<InventoryUI>();
+            }
+        }
         handObject_ = Instantiate(handBaseObject_, transform);
         for (int i = 0; i < touls_.Length; i++)
         {
@@ -29,6 +42,7 @@ public class Inventory : MonoBehaviour
         ChangeToul(1);
         NewToul(testObject_);
         ChangeToul(0);
+        RefreshUI();
     }
 
     // Update is called once per frame
@@ -97,6 +111,7 @@ public class Inventory : MonoBehaviour
 
             SetHand(selectToul_);
             Debug.Log("アイテム取得");
+            RefreshUI();
             return true;
         }
         return false;
@@ -130,6 +145,7 @@ public class Inventory : MonoBehaviour
         rb.AddForce(force);
 
         ReleaseHand(obj.GetComponent<ToulBase>());
+        RefreshUI();
     }
 
     void ChangeToul(int num)
@@ -143,12 +159,19 @@ public class Inventory : MonoBehaviour
         SetHand(selectToul_);
         selectToul_.gameObject.SetActive(true);
         selectNum_ = num;
-
+        RefreshUI();
         //Debug.Log("持ち物を");
         //Debug.Log(num);
         //Debug.Log("に変更");
     }
 
+    private void RefreshUI()
+    {
+        if (inventoryUI_ != null)
+        {
+            inventoryUI_.Refresh(touls_, selectNum_);
+        }
+    }
     void SetHand(ToulBase obj)
     {
         Fists hand = handObject_.GetComponent<Fists>();
