@@ -1279,8 +1279,6 @@ MonoBehaviour:
   acceleration: 2
   turnSpeed: 40
   isPiloting: 0
-  playerTransform: {fileID: 0}
-  fpsController: {fileID: 0}
   rideableDistance: 3
 --- !u!114 &1542000310
 MonoBehaviour:
@@ -1865,6 +1863,14 @@ PrefabInstance:
     - target: {fileID: 4435484849447571730, guid: 718b94b3f5a6a674ebfffa94fec65732, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4944062748125893794, guid: 718b94b3f5a6a674ebfffa94fec65732, type: 3}
+      propertyPath: lures_.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4944062748125893794, guid: 718b94b3f5a6a674ebfffa94fec65732, type: 3}
+      propertyPath: lures_.Array.data[0].lureID_
+      value: LureA
       objectReference: {fileID: 0}
     - target: {fileID: 5684891794802183644, guid: 718b94b3f5a6a674ebfffa94fec65732, type: 3}
       propertyPath: m_LocalPosition.x

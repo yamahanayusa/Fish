@@ -6,6 +6,10 @@ public class Fist : MonoBehaviour
     [SerializeField] private GameObject fistPosition_;
     [SerializeField] private GameObject targetPosition_;
 
+    [Header("PunchSE")]
+    [SerializeField] private string swingSeName_ = "PunchSwingSE";
+    [SerializeField] private string hitSeName_ = "PunchHitSE";
+
     private GameObject swingEffectPrefab_;
     private GameObject hitEffectPrefab_;
     private bool isUse_ = true;
@@ -72,6 +76,11 @@ public class Fist : MonoBehaviour
                 Instantiate(hitEffectPrefab_, transform.position, Quaternion.identity);
             }
 
+            if (!string.IsNullOrEmpty(hitSeName_))
+            {
+                SoundManager.Instance?.PlaySE(hitSeName_);
+            }
+
             moveState = false;
             Destroy(sphereCollider_);
         }
@@ -106,6 +115,11 @@ public class Fist : MonoBehaviour
             Vector3 dir = (targetPosition_.transform.position - spawnPos).normalized;
             Quaternion rot = dir != Vector3.zero ? Quaternion.LookRotation(dir) : transform.rotation;
             Instantiate(swingEffectPrefab_, spawnPos, rot);
+        }
+
+        if (!string.IsNullOrEmpty(swingSeName_))
+        {
+            SoundManager.Instance?.PlaySE(swingSeName_);
         }
 
         sphereCollider_ = gameObject.AddComponent<SphereCollider>();

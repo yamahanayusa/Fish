@@ -13,6 +13,15 @@ public class Player : MonoBehaviour
     private bool isGround = false;
     [SerializeField] private bool isFreeze = false;
 
+    [Header("足音")]
+    [SerializeField] private string walkSeName = "WalkSE";
+    [SerializeField] private float stepInterval = 0.35f;
+    private float stepTimer = 0f;
+
+    [Header("着地音")]
+    [SerializeField] private string landSeName = "LandSE";
+    private bool hasLandedOnce = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -64,7 +73,11 @@ public class Player : MonoBehaviour
 
     void Move()
     {
-        if (isFreeze) return;
+        if (isFreeze)
+        {
+            StopWalkSound();
+            return;
+        }
 
         float x = 0;
         float y = 0;
@@ -103,7 +116,19 @@ public class Player : MonoBehaviour
 
         rb_.linearVelocity = movePower;
 
-        if (!isGround)
+        bool jumpedThisFrame = false;
+
+        if (Input.GetKeyDown(KeyCode.Space) && isGround)
+        {
+            jumpPower.y = jumpPower_;
+            rb_.AddForce(jumpPower);
+            isGround = false;
+            jumpedThisFrame = true;
+            StopWalkSound();
+            Debug.Log("ジャンプ");
+        }
+
+        if (!isGround && !jumpedThisFrame)
         {
             float radius = transform.localScale.z / 2;
 
@@ -118,26 +143,54 @@ public class Player : MonoBehaviour
             bool isHit = Physics.CapsuleCast(bottom, top, radius, Vector3.down, 0.15f);
             if (isHit)
             {
+                Debug.Log($"着地判定ヒット / velY={rb_.linearVelocity.y} / hasLandedOnce={hasLandedOnce}");
                 isGround = true;
+                if (!string.IsNullOrEmpty(landSeName))
+                {
+                    SoundManager.Instance?.PlaySE(landSeName);
+                }
                 Debug.Log("着地");
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.Space) && isGround)
-        {
-            jumpPower.y = jumpPower_;
-            rb_.AddForce(jumpPower);
-            isGround = false;
-            Debug.Log("ジャンプ");
-        }
+        HandleWalkSound(x != 0 || y != 0);
 
         gravity.y = 9.81f * Time.deltaTime * 2;
         rb_.AddForce(gravity);
 
     }
 
+    private void HandleWalkSound(bool hasMoveInput)
+    {
+        bool isAirborneByVelocity = rb_ != null && Mathf.Abs(rb_.linearVelocity.y) > 1.0f;
+
+        if (!hasMoveInput || !isGround || isAirborneByVelocity)
+        {
+            StopWalkSound();
+            return;
+        }
+
+        if (stepTimer <= 0f)
+        {
+            SoundManager.Instance?.PlayWalk(walkSeName);
+            stepTimer = stepInterval;
+        }
+
+        stepTimer -= Time.deltaTime;
+    }
+
+    private void StopWalkSound()
+    {
+        stepTimer = 0f;
+        SoundManager.Instance?.StopWalk();
+    }
+
     public void SetFreeze(bool freeze)
     {
         isFreeze = freeze;
+        if (freeze)
+        {
+            StopWalkSound();
+        }
     }
 }
