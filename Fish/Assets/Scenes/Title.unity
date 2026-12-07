@@ -1466,8 +1466,16 @@ MonoBehaviour:
   - name: TestBGM
     clip: {fileID: 8300000, guid: b2f3351be045ea24ea0d48a53a674192, type: 3}
   seList:
-  - name: 
-    clip: {fileID: 0}
+  - name: WalkSE
+    clip: {fileID: 8300000, guid: 6ded4990aff0545458558aefd1db5b17, type: 3}
+  - name: PunchSwingSE
+    clip: {fileID: 8300000, guid: b26e19cf12e65d7448eb26033e9bf17a, type: 3}
+  - name: PunchHitSE
+    clip: {fileID: 8300000, guid: 34d35ae520a6e4f4493ba091f7ea8c72, type: 3}
+  - name: LandSE
+    clip: {fileID: 8300000, guid: ffb0d685defb732428a6f26d08485735, type: 3}
+  - name: ItemChangeSE
+    clip: {fileID: 8300000, guid: 28912439a91c3c445b1ed6f95e199df8, type: 3}
   playBgmOnStart: TestBGM
 --- !u!1 &1583224806
 GameObject:

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1984065524575305837}
   - component: {fileID: 8369996457677762542}
   - component: {fileID: 8166318726893276514}
+  - component: {fileID: 5971776615560005370}
   m_Layer: 0
   m_Name: Uni_Parent
   m_TagString: Fish_Uni
@@ -116,6 +117,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackingFishTest
   minAttackInterval: 1
   maxAttackInterval: 2
+--- !u!114 &5971776615560005370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2519893597770891407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d416375490c610a4eac6798977597746, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth_: 20
+  SEName: HitSE
 --- !u!1001 &1215270437837091089
 PrefabInstance:
   m_ObjectHideFlags: 0
