@@ -15,6 +15,12 @@ public class Gun : ToulBase
     private int currentAmmo_;
     private float coolDown_;
     private CharactorCamera camera_;
+    [Header("ÉäÉçÅ[Éh")]
+    [SerializeField] private string SEName = "ReloadSE";
+    [Header("éÀåÇâπ")]
+    [SerializeField] private string S_SEName = "ShootingSE";
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,6 +52,11 @@ public class Gun : ToulBase
 
         if (Input.GetKeyDown(KeyCode.R))
         {
+            if (!string.IsNullOrEmpty(SEName))
+            {
+                SoundManager.Instance?.PlaySE(SEName);
+            }
+
             currentAmmo_ = maxAmmo_;
         }
 
@@ -80,6 +91,11 @@ public class Gun : ToulBase
 
                 float recoily = UnityEngine.Random.Range(-recoilY_, recoilY_);
                 camera_.AddCameraAngle(recoily, recoilX_);
+
+                if (!string.IsNullOrEmpty(S_SEName))
+                {
+                    SoundManager.Instance?.PlaySE(S_SEName);
+                }
 
                 return true;
             }

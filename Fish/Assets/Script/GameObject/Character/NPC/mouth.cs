@@ -9,6 +9,8 @@ public class mouth : MonoBehaviour
     private GameObject amuamu;
     private float amuamuCounter = 1;
     private Vector3 amuPos = Vector3.zero;
+    [Header("”„‹p")]
+    [SerializeField] private string SEName = "SellSE";
 
     void OnTriggerEnter(Collider collision)
     {
@@ -30,6 +32,10 @@ public class mouth : MonoBehaviour
             }
 
             Wallet wallet = GameObject.Find("Player").GetComponent<Wallet>();
+            if (!string.IsNullOrEmpty(SEName))
+            {
+                SoundManager.Instance?.PlaySE(SEName);
+            }
 
             wallet.AddGold((int)value);
             SetAmuAmu(sellableItem.gameObject);

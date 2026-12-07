@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
+
 public class SoundManager : MonoBehaviour
 {
     public static SoundManager Instance { get; private set; }
@@ -27,6 +28,7 @@ public class SoundManager : MonoBehaviour
 
     private AudioSource bgmSource;
     private AudioSource seSource;
+    private AudioSource walkSource;
     private Dictionary<string, AudioClip> bgmDict = new Dictionary<string, AudioClip>();
     private Dictionary<string, AudioClip> seDict = new Dictionary<string, AudioClip>();
 
@@ -66,6 +68,11 @@ public class SoundManager : MonoBehaviour
 
         seSource = gameObject.AddComponent<AudioSource>();
         seSource.outputAudioMixerGroup = sfxMixerGroup;
+
+        walkSource = gameObject.AddComponent<AudioSource>();
+        walkSource.outputAudioMixerGroup = sfxMixerGroup;
+        walkSource.playOnAwake = false;
+        walkSource.loop = false;
 
         foreach (var bgm in bgmList)
         {
@@ -134,6 +141,25 @@ public class SoundManager : MonoBehaviour
         else
         {
             Debug.LogWarning($"SE '{name}' がSoundManagerに登録されていません。");
+        }
+    }
+
+    // 足音再生
+    public void PlayWalk(string seName)
+    {
+        if (walkSource == null) return;
+        if (!seDict.TryGetValue(seName, out AudioClip clip)) return;
+
+        walkSource.clip = clip;
+        walkSource.Play();
+    }
+
+    // 移動をやめた・空中に行ったときに即停止
+    public void StopWalk()
+    {
+        if (walkSource != null && walkSource.isPlaying)
+        {
+            walkSource.Stop();
         }
     }
 }

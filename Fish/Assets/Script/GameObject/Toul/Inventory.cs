@@ -15,6 +15,10 @@ public class Inventory : MonoBehaviour
     private int selectNum_ = 0;
     private float throwForce_ = 0;
 
+    [Header("アイテム切り替え")]
+    [SerializeField] private string SEName = "ItemChangeSE";
+    private bool hasLandedOnce = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -160,6 +164,11 @@ public class Inventory : MonoBehaviour
         selectToul_.gameObject.SetActive(true);
         selectNum_ = num;
         RefreshUI();
+
+        if (!string.IsNullOrEmpty(SEName))
+        {
+            SoundManager.Instance?.PlaySE(SEName);
+        }
         //Debug.Log("持ち物を");
         //Debug.Log(num);
         //Debug.Log("に変更");

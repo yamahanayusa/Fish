@@ -9,6 +9,7 @@ public class SellableItem : MonoBehaviour
         enFish // ‹›
     }
 
+
     [Header("”„‹pİ’è")]
     [SerializeField] private PriceType priceType;
 

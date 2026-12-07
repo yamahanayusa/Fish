@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -40,6 +41,17 @@ public class FishingRod : ToulBase
     private float lastClickTime = 0f;
     private float multiClickThreshold = 0.3f;
     private float fastReelEndTime = 0f;
+
+
+    [Header("キャスト")]
+    [SerializeField] private string SEName = "CastSE";
+
+    [Header("リール巻く音")]
+    [SerializeField] private string D_SEName = "DoraguSE";
+
+    [Header("着水")]
+    [SerializeField] private string W_SEName = "チャクスイSE";
+
 
     private void Awake()
     {
@@ -164,8 +176,12 @@ public class FishingRod : ToulBase
             // ③ 巻き取り実行（長押し中、または連打モード中は巻き取る）
             if (isLeftPressed || isFastReeling)
             {
-                ReelFishIn(currentSpeed);
 
+                ReelFishIn(currentSpeed);
+                if (!string.IsNullOrEmpty(D_SEName))
+                {
+                    SoundManager.Instance?.PlaySE(D_SEName);
+                }
                 if (currentRotet_ > -10.0f)
                 {
                     currentRotet_ -= 90 * Time.deltaTime;
@@ -174,6 +190,14 @@ public class FishingRod : ToulBase
             }
             else
             {
+                if (!string.IsNullOrEmpty(D_SEName))
+                {
+                    SoundManager.Instance?.PlaySE(D_SEName);
+                }
+                if (!string.IsNullOrEmpty(SEName))
+                {
+                    SoundManager.Instance?.PlaySE(SEName);
+                }
                 if (currentRotet_ < 30.0f)
                 {
                     currentRotet_ += 90 * Time.deltaTime;
@@ -210,12 +234,22 @@ public class FishingRod : ToulBase
 
             lureRb.AddForce(playerForward * castForce, ForceMode.Impulse);
         }
+
+
+        if (!string.IsNullOrEmpty(SEName))
+        {
+            SoundManager.Instance?.PlaySE(SEName);
+        }
     }
 
     public void OnLureLanded()
     {
         if (CurrentState != FishingState.Casting) return;
         CurrentState = FishingState.WaitingInWater;
+        if (!string.IsNullOrEmpty(W_SEName))
+        {
+            SoundManager.Instance?.PlaySE(W_SEName);
+        }
         Debug.Log("【状態】着水。左長押しで巻き取ってください。");
     }
 

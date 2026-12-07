@@ -3,9 +3,6 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class Lure : MonoBehaviour
 {
-    [Header("ルアー設定")]
-    public string lureID = "BossLure";
-
     [Header("エフェクト・着水設定")]
     [SerializeField] private GameObject splashEffectPrefab; // 水しぶきパーティクルのプレハブ
 
@@ -16,6 +13,8 @@ public class Lure : MonoBehaviour
 
     [Header("回収判定距離")]
     [SerializeField] private float retrieveDistance = 1.0f;
+
+    string lureID;
 
     private bool isGroundedOrWater = false;
     private bool hasHit = false;
