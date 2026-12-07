@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4959977578199789096}
   - component: {fileID: 1840909889113572165}
   - component: {fileID: 4944062748125893794}
+  - component: {fileID: 6372946127956765148}
   m_Layer: 0
   m_Name: Inventory
   m_TagString: Untagged
@@ -49,6 +50,7 @@ MonoBehaviour:
   handBaseObject_: {fileID: 204886839932104096, guid: b9c74855e4c8d264994e7ea1a10b8ac4, type: 3}
   throwPower_: 0
   inventoryUI_: {fileID: 0}
+  SEName: ItemChangeSE
 --- !u!114 &4944062748125893794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70,6 +72,19 @@ MonoBehaviour:
     icon_: {fileID: 0}
   changeEffectPrefab_: {fileID: 4849394947836334124, guid: df5f45b38a8bfd14eae70bf6b41b73aa, type: 3}
   effectSpawnPoint_: {fileID: 0}
+--- !u!114 &6372946127956765148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2384182367311546040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9d2d03e2b470ca459219dc1958a990c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wallet
+  currentGold: 1000
 --- !u!1 &3792333512450589110
 GameObject:
   m_ObjectHideFlags: 0
@@ -231,6 +246,10 @@ MonoBehaviour:
   moveSpeed_: 10
   jumpPower_: 500
   isFreeze: 0
+  walkSeName: WalkSE
+  stepInterval: 0.35
+  landSeName: LandSE
+  SEName: BuySE
 --- !u!1 &6899386191094004449
 GameObject:
   m_ObjectHideFlags: 0

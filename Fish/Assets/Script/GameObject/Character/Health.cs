@@ -6,6 +6,9 @@ public class Health : MonoBehaviour
     [SerializeField] private int maxHealth_ = 0;
     private int health_ = 0;
 
+    [Header("hit")]
+    [SerializeField] private string SEName;
+
     public event Action<int,int> OnHealthChanged;
 
     private void Awake()

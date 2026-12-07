@@ -598,3 +598,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth_: 300
+  SEName: HitSE

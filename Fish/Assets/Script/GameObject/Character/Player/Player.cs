@@ -20,6 +20,9 @@ public class Player : MonoBehaviour
 
     [Header("着地音")]
     [SerializeField] private string landSeName = "LandSE";
+
+    [Header("購入")]
+    [SerializeField] private string SEName = "BuySE";
     private bool hasLandedOnce = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -58,7 +61,12 @@ public class Player : MonoBehaviour
                             item = item.parent;
                         }
                     }
-                    
+
+                    if (!string.IsNullOrEmpty(SEName))
+                    {
+                        SoundManager.Instance?.PlaySE(SEName);
+                    }
+
                 }
                 if (hit.collider.gameObject.tag.Contains("Boat"))
                 {
