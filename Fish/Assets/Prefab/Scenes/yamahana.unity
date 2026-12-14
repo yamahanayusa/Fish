@@ -598,6 +598,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth_: 100
+  SEName: 
 --- !u!4 &405772799 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 650391048483303768, guid: 518a5c2e5dacc6e458a2398cab70679b, type: 3}
@@ -1875,6 +1876,75 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8118316041446105875, guid: f0847d7965e5aae40a94ba755475cb07, type: 3}
   m_PrefabInstance: {fileID: 6757542403663041233}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1829474853
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.71
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.15
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 8.153318
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
+      propertyPath: m_Name
+      value: ArmoredCatfish
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e39c1899a140f434991a7eaf0fdc070e, type: 3}
 --- !u!1001 &1841608726
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2473,3 +2543,4 @@ SceneRoots:
   - {fileID: 167347974}
   - {fileID: 6757542403663041233}
   - {fileID: 1955224639754317470}
+  - {fileID: 1829474853}
