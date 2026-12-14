@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4959977578199789096}
   - component: {fileID: 1840909889113572165}
   - component: {fileID: 4944062748125893794}
+  - component: {fileID: 4068624926167010413}
   - component: {fileID: 1289159394895660877}
   m_Layer: 0
   m_Name: Inventory
@@ -50,6 +51,7 @@ MonoBehaviour:
   handBaseObject_: {fileID: 204886839932104096, guid: b9c74855e4c8d264994e7ea1a10b8ac4, type: 3}
   throwPower_: 4.5
   inventoryUI_: {fileID: 0}
+  SEName: ItemChangeSE
 --- !u!114 &4944062748125893794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64,9 +66,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LureInventory
   lures_:
   - lureID_: LureA
-    num_: 0
+    num_: 1
+    icon_: {fileID: 0}
   - lureID_: BossLure
-    num_: 0
+    num_: 1
+    icon_: {fileID: 0}
+  changeEffectPrefab_: {fileID: 0}
+  effectSpawnPoint_: {fileID: 0}
+--- !u!114 &4068624926167010413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2384182367311546040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9d2d03e2b470ca459219dc1958a990c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wallet
+  currentGold: 0
 --- !u!114 &1289159394895660877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241,6 +260,10 @@ MonoBehaviour:
   moveSpeed_: 10
   jumpPower_: 100
   isFreeze: 0
+  walkSeName: WalkSE
+  stepInterval: 0.35
+  landSeName: LandSE
+  SEName: BuySE
 --- !u!1 &6899386191094004449
 GameObject:
   m_ObjectHideFlags: 0

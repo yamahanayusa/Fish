@@ -10,6 +10,9 @@ public class FishData : ScriptableObject
     [Tooltip("見た目（スプライトまたはモデルPrefab）")]
     public Sprite fishIcon;
 
+    [Tooltip("魚のアイコン")]
+    public Sprite icon;
+
     [Header("基本ステータス")]
     [Tooltip("体力")]
     public float maxHealth = 100f;

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: ShrimpData
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: "\u30A8\u30D3"
-  fishIcon: {fileID: 0}
+  fishIcon: {fileID: 868504884959497903, guid: b44155dfd2fda334cbe72f30636d5f94, type: 3}
+  icon: {fileID: 868504884959497903, guid: b44155dfd2fda334cbe72f30636d5f94, type: 3}
   maxHealth: 100
   jumpPower: 5
   defaultMoveDirection: 1

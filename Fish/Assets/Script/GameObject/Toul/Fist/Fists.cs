@@ -13,6 +13,8 @@ public class Fists : ToulBase
     [SerializeField] private GameObject swingEffectPrefab_;
     [Tooltip("敵（Fish_タグ）にヒットした瞬間に発生するエフェクト")]
     [SerializeField] private GameObject hitEffectPrefab_;
+    [Tooltip("ダメージポップアップのプレハブ")]
+    [SerializeField] private GameObject damagePopupPrefab_;
 
     private Fist[] fists_ = new Fist[2];
     private bool nextFists_;
@@ -23,10 +25,12 @@ public class Fists : ToulBase
         fists_[0] = rHand_.GetComponent<Fist>();
         fists_[0].SetDamege(damege_);
         fists_[0].SetEffects(swingEffectPrefab_, hitEffectPrefab_);
+        fists_[0].SetDamagePopup(damagePopupPrefab_);
 
         fists_[1] = lHand_.GetComponent<Fist>();
         fists_[1].SetDamege(damege_);
         fists_[1].SetEffects(swingEffectPrefab_, hitEffectPrefab_);
+        fists_[1].SetDamagePopup(damagePopupPrefab_);
     }
 
     void Update()

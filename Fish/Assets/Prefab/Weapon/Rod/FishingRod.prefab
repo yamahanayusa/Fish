@@ -117,6 +117,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishingRod
   rHand_: {fileID: 7696795189257450143}
   lHand_: {fileID: 8222003074218805652}
+  itemIcon_: {fileID: -7949909482938148035, guid: a8798d8a51486484f8baa8cffeade969, type: 3}
   lurePrefab: {fileID: 83267991712719038, guid: b9e2670505490e54e870b648726e826e, type: 3}
   rodTipTransform: {fileID: 6722635361820680331}
   lureTables:
