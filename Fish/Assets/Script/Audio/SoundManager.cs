@@ -12,6 +12,8 @@ public class SoundManager : MonoBehaviour
     {
         public string name;    // 呼び出し用の名前（例: "TitleBGM", "AttackSE"）
         public AudioClip clip; // 音声ファイル
+
+        public bool isOverlap = true;
     }
 
     [Header("ミキサー設定")]

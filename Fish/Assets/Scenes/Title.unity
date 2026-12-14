@@ -1465,17 +1465,56 @@ MonoBehaviour:
   bgmList:
   - name: TestBGM
     clip: {fileID: 8300000, guid: b2f3351be045ea24ea0d48a53a674192, type: 3}
+    isOverlap: 1
   seList:
   - name: WalkSE
     clip: {fileID: 8300000, guid: 6ded4990aff0545458558aefd1db5b17, type: 3}
+    isOverlap: 0
   - name: PunchSwingSE
     clip: {fileID: 8300000, guid: b26e19cf12e65d7448eb26033e9bf17a, type: 3}
+    isOverlap: 1
   - name: PunchHitSE
     clip: {fileID: 8300000, guid: 34d35ae520a6e4f4493ba091f7ea8c72, type: 3}
+    isOverlap: 1
   - name: LandSE
     clip: {fileID: 8300000, guid: ffb0d685defb732428a6f26d08485735, type: 3}
+    isOverlap: 1
   - name: ItemChangeSE
     clip: {fileID: 8300000, guid: 28912439a91c3c445b1ed6f95e199df8, type: 3}
+    isOverlap: 1
+  - name: CastSE
+    clip: {fileID: 8300000, guid: c6b197dfce4f41a43bca50d47483ae6c, type: 3}
+    isOverlap: 1
+  - name: ReloadSE
+    clip: {fileID: 8300000, guid: c3a9ba66f3f117245830cc1d67512eb1, type: 3}
+    isOverlap: 1
+  - name: DoraguSE
+    clip: {fileID: 8300000, guid: 4e54c345098eec84db12492b91031e2d, type: 3}
+    isOverlap: 0
+  - name: "\u30C1\u30E3\u30AF\u30B9\u30A4SE"
+    clip: {fileID: 8300000, guid: 5991bce3bd2bf974399a9e4eb6b744ff, type: 3}
+    isOverlap: 1
+  - name: aaa
+    clip: {fileID: 8300000, guid: b3a65597e5aa86a488c813afe081a7bd, type: 3}
+    isOverlap: 1
+  - name: SellSE
+    clip: {fileID: 8300000, guid: d138a5cc35004964cbabc67bad283fcb, type: 3}
+    isOverlap: 1
+  - name: ShootingSE
+    clip: {fileID: 8300000, guid: 62268ed383b17b54dab1acdb91ccf558, type: 3}
+    isOverlap: 1
+  - name: ShootingSE
+    clip: {fileID: 8300000, guid: 6ded4990aff0545458558aefd1db5b17, type: 3}
+    isOverlap: 1
+  - name: ShootingSE
+    clip: {fileID: 8300000, guid: ffb0d685defb732428a6f26d08485735, type: 3}
+    isOverlap: 1
+  - name: ShootingSE
+    clip: {fileID: 8300000, guid: beb70338ec470e84fba6034f2ec10107, type: 3}
+    isOverlap: 1
+  - name: HitSE
+    clip: {fileID: 8300000, guid: fe30f1cf5b35a0248b72e5ef756ab209, type: 3}
+    isOverlap: 1
   playBgmOnStart: TestBGM
 --- !u!1 &1583224806
 GameObject:

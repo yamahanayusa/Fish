@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Xml.Linq;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -48,6 +49,7 @@ public class FishingRod : ToulBase
 
     [Header("リール巻く音")]
     [SerializeField] private string D_SEName = "DoraguSE";
+    private float seDelay = 0;
 
     [Header("着水")]
     [SerializeField] private string W_SEName = "チャクスイSE";
@@ -134,7 +136,11 @@ public class FishingRod : ToulBase
             {
                 currentLure.ReelTowards(rodTipTransform.position, reelSpeed * Time.deltaTime);
             }
-
+            if (!string.IsNullOrEmpty(D_SEName) && seDelay <= 0)
+            {
+                SoundManager.Instance?.PlaySE(D_SEName);
+                seDelay = 1.0f;
+            }
             if (currentRotet_ > -10.0f)
             {
                 currentRotet_ -= 90 * Time.deltaTime;
@@ -178,9 +184,10 @@ public class FishingRod : ToulBase
             {
 
                 ReelFishIn(currentSpeed);
-                if (!string.IsNullOrEmpty(D_SEName))
+                if (!string.IsNullOrEmpty(D_SEName) && seDelay <= 0)
                 {
                     SoundManager.Instance?.PlaySE(D_SEName);
+                    seDelay = 1.0f;
                 }
                 if (currentRotet_ > -10.0f)
                 {
@@ -190,14 +197,6 @@ public class FishingRod : ToulBase
             }
             else
             {
-                if (!string.IsNullOrEmpty(D_SEName))
-                {
-                    SoundManager.Instance?.PlaySE(D_SEName);
-                }
-                if (!string.IsNullOrEmpty(SEName))
-                {
-                    SoundManager.Instance?.PlaySE(SEName);
-                }
                 if (currentRotet_ < 30.0f)
                 {
                     currentRotet_ += 90 * Time.deltaTime;
@@ -205,6 +204,9 @@ public class FishingRod : ToulBase
                 }
             }
         }
+
+        seDelay -= Time.deltaTime;
+        seDelay = math.max(seDelay, -1.0f);
     }
 
     private void CastLure()
