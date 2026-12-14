@@ -8,9 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Title.unity
     guid: e6b1ba2ccb22a9345b3ceb30815b4b7b
+  - enabled: 0
+    path: Assets/Scenes/a.unity
+    guid: ceac348cb9f4055468d48806c92121dd
   - enabled: 1
     path: Assets/Scenes/Main.unity
-    guid: ceac348cb9f4055468d48806c92121dd
+    guid: 3505cae2de7563e47b9823d90847ca11
   - enabled: 0
     path: Assets/Scenes/yusei.unity
     guid: f1b82c105413c494e852b6d99ed544ff
@@ -22,6 +25,6 @@ EditorBuildSettings:
     guid: 203b8cb2312b48a40b6b5dd867246693
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    guid: a7b1b9bbe24ef9b47ac1a0dba0443d4f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

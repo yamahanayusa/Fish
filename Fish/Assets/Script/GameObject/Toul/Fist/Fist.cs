@@ -12,6 +12,7 @@ public class Fist : MonoBehaviour
 
     private GameObject swingEffectPrefab_;
     private GameObject hitEffectPrefab_;
+    private GameObject damagePopupPrefab_;
     private bool isUse_ = true;
     private bool moveState = false;
     private SphereCollider sphereCollider_;
@@ -70,6 +71,18 @@ public class Fist : MonoBehaviour
             if (hp)
             {
                 hp.AddDamege(damege_);
+
+                // 当たった場所の少し上にダメージ数値をポップアップ表示
+                if (damagePopupPrefab_ != null)
+                {
+                    Vector3 popupPos = transform.position + Vector3.up * 0.25f;
+                    GameObject popupObj = Instantiate(damagePopupPrefab_, popupPos, Quaternion.identity);
+                    DamagePopup popup = popupObj.GetComponent<DamagePopup>();
+                    if (popup != null)
+                    {
+                        popup.Setup(damege_);
+                    }
+                }
             }
 
             // 敵にヒットした瞬間のエフェクト生成
@@ -140,5 +153,9 @@ public class Fist : MonoBehaviour
     {
         swingEffectPrefab_ = swingEffect;
         hitEffectPrefab_ = hitEffect;
+    }
+    public void SetDamagePopup(GameObject popupPrefab)
+    {
+        damagePopupPrefab_ = popupPrefab;
     }
 }

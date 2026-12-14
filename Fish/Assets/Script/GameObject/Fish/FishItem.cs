@@ -10,6 +10,10 @@ public class FishItem : ToulBase
     void Start()
     {
         toulType_ = ToulType.Fish;
+        if (fishData != null && fishData.icon != null)
+        {
+            itemIcon_ = fishData.icon;
+        }
     }
 
     public override bool Use()
@@ -33,7 +37,10 @@ public class FishItem : ToulBase
     {
 
         fishData = data;
-
+        if (fishData != null)
+        {
+            itemIcon_ = fishData.icon;
+        }
     }
 
 }

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: UniData
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   fishName: "\u30A6\u30CB"
-  fishIcon: {fileID: 0}
+  fishIcon: {fileID: -3111038810004773704, guid: 74d938eef9bab334b984a2f834fb416c, type: 3}
+  icon: {fileID: -3111038810004773704, guid: 74d938eef9bab334b984a2f834fb416c, type: 3}
   maxHealth: 100
   jumpPower: 0
   defaultMoveDirection: 1
