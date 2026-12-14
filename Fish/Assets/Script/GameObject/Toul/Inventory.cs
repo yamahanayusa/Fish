@@ -69,6 +69,11 @@ public class Inventory : MonoBehaviour
         selectToul_.Use();
     }
 
+    public bool IsFist()
+    {
+        return selectToul_.GetToulType() == ToulType.Fist;
+    }
+
     public void GetItem(GameObject item)
     {
         if (selectToul_.GetToulType() == ToulType.Fist)
@@ -77,7 +82,7 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    bool NewToul(GameObject obj)
+    public bool NewToul(GameObject obj)
     {
         GameObject gameObject = Instantiate(obj);
         AddToul(gameObject);
@@ -146,7 +151,7 @@ public class Inventory : MonoBehaviour
 
         Vector3 force = Camera.main.transform.forward * throwForce_ * throwPower_;
 
-        rb.AddForce(force);
+        rb.AddForce(force, ForceMode.Impulse);
 
         ReleaseHand(obj.GetComponent<ToulBase>());
         RefreshUI();

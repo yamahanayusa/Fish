@@ -23,7 +23,6 @@ public class Player : MonoBehaviour
 
     [Header("購入")]
     [SerializeField] private string SEName = "BuySE";
-    private bool hasLandedOnce = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,12 +34,13 @@ public class Player : MonoBehaviour
     void Update()
     {
         Move();
-        if (Input.GetKeyDown(KeyCode.F))
+        if (Input.GetKeyDown(KeyCode.F) && inventory_.GetComponent<Inventory>().IsFist())
         {
+            int layerMask = ~(1 << LayerMask.NameToLayer("Attack"));
             Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
             RaycastHit hit;
 
-            if (Physics.Raycast(ray, out hit, 5.0f))
+            if (Physics.Raycast(ray, out hit, 5.0f, layerMask))
             {
                 if (hit.collider.gameObject.tag.Contains("Item_"))
                 {
@@ -61,18 +61,23 @@ public class Player : MonoBehaviour
                             item = item.parent;
                         }
                     }
-
-                    if (!string.IsNullOrEmpty(SEName))
-                    {
-                        SoundManager.Instance?.PlaySE(SEName);
-                    }
-
+                    
                 }
                 if (hit.collider.gameObject.tag.Contains("Boat"))
                 {
                     Debug.Log("ボートに乗りたい");
                     BoatController boatController = hit.collider.gameObject.GetComponentInParent<BoatController>();
                     boatController.OnBoat(this);
+                }
+                if (hit.collider.gameObject.tag.Contains("Shop_"))
+                {
+                    ShopDisplayItem shop = hit.collider.gameObject.GetComponent<ShopDisplayItem>();
+                    shop.BuyRequest(inventory_);
+
+                    if (!string.IsNullOrEmpty(SEName))
+                    {
+                        SoundManager.Instance?.PlaySE(SEName);
+                    }
                 }
             }
         }
@@ -136,6 +141,7 @@ public class Player : MonoBehaviour
             Debug.Log("ジャンプ");
         }
 
+
         if (!isGround && !jumpedThisFrame)
         {
             float radius = transform.localScale.z / 2;
@@ -151,12 +157,7 @@ public class Player : MonoBehaviour
             bool isHit = Physics.CapsuleCast(bottom, top, radius, Vector3.down, 0.15f);
             if (isHit)
             {
-                Debug.Log($"着地判定ヒット / velY={rb_.linearVelocity.y} / hasLandedOnce={hasLandedOnce}");
                 isGround = true;
-                if (!string.IsNullOrEmpty(landSeName))
-                {
-                    SoundManager.Instance?.PlaySE(landSeName);
-                }
                 Debug.Log("着地");
             }
         }
@@ -192,6 +193,7 @@ public class Player : MonoBehaviour
         stepTimer = 0f;
         SoundManager.Instance?.StopWalk();
     }
+
 
     public void SetFreeze(bool freeze)
     {
