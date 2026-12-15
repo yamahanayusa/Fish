@@ -4,7 +4,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Health))]
 public class PlayerLifeHandler : MonoBehaviour
 {
-    [Header("UI設定")]
+    [Header("UI設定（実行時にシーン上から自動取得）")]
     [SerializeField] private Image hpRingImage;
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject gameOverVolume;
@@ -38,10 +38,55 @@ public class PlayerLifeHandler : MonoBehaviour
 
     private void Start()
     {
+        AutoBindSceneObjects();
+
         UpdateHPUI(health.GetHealth(), health.GetMaxHealth());
 
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
         if (gameOverVolume != null) gameOverVolume.SetActive(false);
+    }
+
+    private void AutoBindSceneObjects()
+    {
+        GameObject canvasObj = GameObject.Find("Canvas");
+        if (canvasObj != null)
+        {
+            Transform hpRing = canvasObj.transform.Find("HP_Ring");
+            if (hpRing != null)
+            {
+                // HP_Ring自身、または子オブジェクトにImageが付いていても取得できるようにする
+                hpRingImage = hpRing.GetComponentInChildren<Image>(true);
+            }
+            else
+            {
+                Debug.LogWarning("Canvasの中に 'HP_Ring' が見つかりません。");
+            }
+
+            Transform panel = canvasObj.transform.Find("GameOverPanel");
+            if (panel != null)
+            {
+                gameOverPanel = panel.gameObject;
+            }
+            else
+            {
+                Debug.LogWarning("Canvasの中に 'GameOverPanel' が見つかりません。");
+            }
+        }
+
+        // 非アクティブ状態でもシーン上の GameOverVolume を取得する
+        foreach (GameObject obj in Resources.FindObjectsOfTypeAll<GameObject>())
+        {
+            if (obj.name == "GameOverVolume" && obj.scene.IsValid())
+            {
+                gameOverVolume = obj;
+                break;
+            }
+        }
+
+        if (gameOverVolume == null)
+        {
+            Debug.LogWarning("シーン内に 'GameOverVolume' が見つかりません。");
+        }
     }
 
     private void Update()
