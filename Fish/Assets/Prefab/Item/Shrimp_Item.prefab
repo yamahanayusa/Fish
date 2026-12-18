@@ -130,6 +130,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishItem
   rHand_: {fileID: 6634930279558465656}
   lHand_: {fileID: 6634930279558465656}
+  itemIcon_: {fileID: 868504884959497903, guid: b44155dfd2fda334cbe72f30636d5f94, type: 3}
   fishData: {fileID: 11400000, guid: 8529a0e5b717e6e41a1646f08bc9b2df, type: 2}
 --- !u!114 &4656171819812635792
 MonoBehaviour:

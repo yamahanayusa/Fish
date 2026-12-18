@@ -15,7 +15,7 @@ public class mouth : MonoBehaviour
     void OnTriggerEnter(Collider collision)
     {
         if (amuamu) return;
-
+        Debug.Log(collision.gameObject.tag);
         if (collision.gameObject.tag.Contains("Item_"))
         {
             SellableItem sellableItem = collision.gameObject.GetComponent<SellableItem>();
@@ -31,7 +31,7 @@ public class mouth : MonoBehaviour
                 value /= 3;
             }
 
-            Wallet wallet = GameObject.Find("Player").GetComponent<Wallet>();
+            Wallet wallet = GameObject.Find("Inventory").GetComponent<Wallet>();
             if (!string.IsNullOrEmpty(SEName))
             {
                 SoundManager.Instance?.PlaySE(SEName);
