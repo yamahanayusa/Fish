@@ -48,7 +48,7 @@ public class Player : MonoBehaviour
 
                     Transform item = hit.transform;
 
-                    while(item.parent != null)
+                    do
                     {
                         ToulBase toulBase = item.gameObject.GetComponent<ToulBase>();
                         if (toulBase)
@@ -60,8 +60,9 @@ public class Player : MonoBehaviour
                         {
                             item = item.parent;
                         }
-                    }
-                    
+
+                    } while (item.parent != null);
+
                 }
                 if (hit.collider.gameObject.tag.Contains("Boat"))
                 {

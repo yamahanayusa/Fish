@@ -149,7 +149,7 @@ public class Inventory : MonoBehaviour
             col.enabled = true;
         }
 
-        Vector3 force = Camera.main.transform.forward * throwForce_ * throwPower_;
+        Vector3 force = Camera.main.transform.forward * throwForce_ * throwPower_ * 10.0f;
 
         rb.AddForce(force, ForceMode.Impulse);
 
